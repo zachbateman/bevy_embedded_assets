@@ -17,10 +17,17 @@ default = ["default-source"]
 # Support for replacing the default asset source
 default-source = ["futures-io", "futures-lite", "log"]
 
+[patch.crates-io]  # Waiting on fix for Bevy issue #19030...
+bevy = { path = "../bevy" }
+bevy_winit = { path = "../bevy/crates/bevy_winit" }
+
 [dependencies]
-bevy_asset = { version = "0.16.0", default-features = false }
-bevy_ecs = { version = "0.16.0", default-features = false }
-bevy_app = { version = "0.16.0", default-features = false }
+# bevy_asset = { version = "0.16.0", default-features = false }
+# bevy_ecs = { version = "0.16.0", default-features = false }
+# bevy_app = { version = "0.16.0", default-features = false }
+bevy_asset = { path = "../bevy/crates/bevy_asset", default-features = false }
+bevy_ecs = { path = "../bevy/crates/bevy_ecs", default-features = false }
+bevy_app = { path = "../bevy/crates/bevy_app", default-features = false }
 
 futures-io = { version = "0.3", optional = true }
 futures-lite = { version = "2.6", optional = true }
